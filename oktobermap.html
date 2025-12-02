@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OktoberMap - Plataforma Digital</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'oktober': {
+                            'primary': '#DC2626',
+                            'secondary': '#1E3A5F',
+                            'dark': '#1A2F44',
+                            'light': '#FBF7F0',
+                            'accent': '#B91C1C',
+                            'brown': '#5D4E37',
+                        },
+                        'category': {
+                            'stage': '#DC2626',
+                            'food': '#2D8B5A',
+                            'wc': '#3B7CB8',
+                            'shop': '#8B5FA8',
+                            'service': '#C67D3D',
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 4px 20px rgba(0, 0, 0, 0.08)',
+                        'float': '0 8px 32px rgba(0, 0, 0, 0.12)',
+                        'card-dark': '0 4px 20px rgba(0, 0, 0, 0.3)',
+                        'float-dark': '0 8px 32px rgba(0, 0, 0, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1A2F44 0%, #1E3A5F 100%);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Dark mode styles */
+        .dark body {
+            background: linear-gradient(135deg, #0D1520 0%, #111827 100%);
+        }
+        
+        .dark .glass-effect {
+            background: rgba(30, 41, 59, 0.95);
+            border-color: rgba(220, 38, 38, 0.2);
+        }
+        
+        .dark .bg-white {
+            background-color: #1E293B !important;
+        }
+        
+        .dark .bg-gradient-to-b.from-oktober-light {
+            background: linear-gradient(to bottom, #1E293B, #0F172A) !important;
+        }
+        
+        .dark .bg-gradient-to-t.from-white {
+            background: linear-gradient(to top, #1E293B, transparent) !important;
+        }
+        
+        .dark .text-oktober-dark {
+            color: #F8FAFC !important;
+        }
+        
+        .dark .text-oktober-brown {
+            color: #94A3B8 !important;
+        }
+        
+        .dark .text-gray-800 {
+            color: #F1F5F9 !important;
+        }
+        
+        .dark .text-gray-500 {
+            color: #94A3B8 !important;
+        }
+        
+        .dark .bg-gray-100 {
+            background-color: #334155 !important;
+        }
+        
+        .dark .bg-oktober-light\/50 {
+            background-color: rgba(30, 41, 59, 0.5) !important;
+        }
+        
+        .dark .border-oktober-primary\/10,
+        .dark .border-oktober-primary\/20 {
+            border-color: rgba(220, 38, 38, 0.3) !important;
+        }
+        
+        .dark .shadow-card {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dark .shadow-float {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        
+        .dark select {
+            background-color: #1E293B;
+            color: #F1F5F9;
+        }
+        
+        .dark input::placeholder {
+            color: #64748B;
+        }
+        
+        .dark .hover\:bg-oktober-primary\/10:hover {
+            background-color: rgba(220, 38, 38, 0.2) !important;
+        }
+        
+        /* Dark mode: Date filter buttons and gray elements */
+        .dark .text-gray-700 {
+            color: #E2E8F0 !important;
+        }
+        
+        .dark .text-gray-600 {
+            color: #CBD5E1 !important;
+        }
+        
+        .dark .date-btn:not(.active) {
+            background-color: #475569 !important;
+            color: #E2E8F0 !important;
+        }
+        
+        .dark .date-btn:not(.active):hover {
+            background-color: #64748B !important;
+        }
+        
+        .dark .bg-gray-100:not(.date-btn) {
+            background-color: #475569 !important;
+            color: #E2E8F0 !important;
+        }
+        
+        .dark .cat-btn:not(.active) {
+            background-color: #334155 !important;
+            color: #E2E8F0 !important;
+            border-color: rgba(220, 38, 38, 0.2) !important;
+        }
+        
+        .dark .cat-btn:not(.active):hover {
+            border-color: rgba(220, 38, 38, 0.4) !important;
+        }
+        
+        .pin {
+            position: absolute;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translate(-50%, -50%);
+            transition: transform 0.15s ease;
+            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+            pointer-events: auto;
+            touch-action: none;
+            z-index: 1;
+        }
+        
+        .pin:hover, .pin:active {
+            transform: translate(-50%, -50%) scale(1.3);
+            z-index: 10;
+        }
+        
+        .pin-icon {
+            width: var(--pin-size, 18px);
+            height: var(--pin-size, 18px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--pin-font-size, 9px);
+            transition: width 0.15s, height 0.15s, font-size 0.15s;
+            border: 1.5px solid rgba(255,255,255,0.8);
+        }
+
+        /* Mobile - pins menores por padrão */
+        @media (max-width: 640px) {
+            .pin-icon {
+                --pin-size: 14px;
+                --pin-font-size: 7px;
+            }
+        }
+
+        /* Tablets */
+        @media (min-width: 641px) and (max-width: 1024px) {
+            .pin-icon {
+                --pin-size: 16px;
+                --pin-font-size: 8px;
+            }
+        }
+        
+        .pin-stage { background: #DC2626; }
+        .pin-food { background: #2D8B5A; }
+        .pin-wc { background: #3B7CB8; }
+        .pin-shop { background: #8B5FA8; }
+        .pin-gate { background: #C25450; }
+        .pin-service { background: #C67D3D; }
+        .pin-expositor { background: #7C6BA8; }
+        
+        /* Indicador visual para pins com submapa (pavilhões) */
+        .pin-icon.has-submap {
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.4);
+            animation: pulse-ring 2s infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.4); }
+            50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.2); }
+            100% { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.4); }
+        }
+        
+        /* Destaque do pin encontrado na busca */
+        .pin.highlight-pin {
+            z-index: 100 !important;
+        }
+        
+        .pin.highlight-pin .pin-icon {
+            animation: highlight-bounce 1.2s ease-in-out;
+            box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.7), 0 0 30px rgba(220, 38, 38, 0.5);
+        }
+        
+        @keyframes highlight-bounce {
+            0% { transform: scale(1); }
+            15% { transform: scale(2.2); }
+            30% { transform: scale(1.6); }
+            45% { transform: scale(2); }
+            60% { transform: scale(1.4); }
+            75% { transform: scale(1.8); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Label do stand no submapa */
+        .pin-label {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.75);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 600;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        
+        /* Fundo do submapa (grid quando sem imagem) */
+        .submap-grid {
+            background-color: #FBF7F0;
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.08) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        
+        .dark .submap-grid {
+            background-color: #141C2F;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+        }
+        
+        .slide-up {
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.2s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .map-grid {
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        .tab-active {
+            position: relative;
+        }
+        
+        .tab-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 3px;
+            background: #FFD700;
+            border-radius: 2px;
+        }
+        
+        /* ===== DESKTOP IMPROVEMENTS ===== */
+        
+        /* App shell - full width em todos os tamanhos */
+        .app-shell {
+            max-width: 100%;
+            margin: 0 auto;
+            height: 100vh;
+            position: relative;
+        }
+        
+        /* Mapa container melhorado */
+        #map-viewport {
+            background: #FBF7F0;
+        }
+        
+        .dark #map-viewport {
+            background: #141C2F;
+        }
+        
+        .dark #oktober-map {
+            background-color: #141C2F !important;
+        }
+        
+        /* Zoom controls */
+        #zoom-in-btn, #zoom-out-btn {
+            width: 44px;
+            height: 44px;
+            border: none;
+            font-size: 16px;
+        }
+        
+        @media (min-width: 1024px) {
+            /* Top nav mais espaçado no desktop */
+            #map-container > nav:first-of-type {
+                padding: 16px 24px;
+            }
+            
+            #map-container > nav:first-of-type .glass-effect {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+            
+            /* Filter bar centralizado */
+            #filter-bar {
+                top: 88px;
+            }
+            
+            #filter-bar .glass-effect {
+                padding: 6px 12px;
+                gap: 6px;
+            }
+            
+            #filter-bar .filter-btn {
+                width: 32px;
+                height: 32px;
+            }
+            
+            #filter-bar .filter-btn:first-child {
+                width: auto;
+                padding: 6px 16px;
+            }
+            
+            /* Zoom controls no desktop */
+            #zoom-in-btn, #zoom-out-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 18px;
+            }
+            
+            /* Bottom nav centralizado e mais elegante */
+            nav.absolute.bottom-0 {
+                padding: 16px 24px;
+            }
+            
+            nav.absolute.bottom-0 .glass-effect {
+                max-width: 500px;
+                margin: 0 auto;
+                padding: 12px 24px;
+            }
+            
+            nav.absolute.bottom-0 .nav-btn {
+                padding: 8px 16px;
+            }
+            
+            /* Schedule e Exhibitors mais largos */
+            #schedule-container > div,
+            #exhibitors-container > div {
+                max-width: 800px;
+                margin: 0 auto;
+            }
+            
+            /* Grid de expositores - máximo 3 colunas */
+            #exhibitors-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+                max-width: 720px;
+            }
+        }
+        
+        /* Desktop extra largo - mantém 3 colunas */
+        @media (min-width: 1280px) {
+            nav.absolute.bottom-0 .glass-effect {
+                max-width: 600px;
+            }
+        }
+        
+        /* Scrollbar estilizada */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(220, 38, 38, 0.3);
+            border-radius: 3px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(220, 38, 38, 0.5);
+        }
+        
+        /* Navigation route animation */
+        @keyframes route-dash {
+            to {
+                stroke-dashoffset: -3;
+            }
+        }
+        
+        @keyframes pulse-user {
+            0% { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.4), 0 2px 8px rgba(0,0,0,0.3); }
+            50% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.2), 0 2px 8px rgba(0,0,0,0.3); }
+            100% { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.4), 0 2px 8px rgba(0,0,0,0.3); }
+        }
+    </style>
+</head>
+<body class="font-inter">
+    <!-- App Container -->
+    <div id="app" class="app-shell relative h-screen overflow-hidden bg-white">
+        <!-- Loading Screen -->
+        <div id="loading" class="absolute inset-0 flex flex-col items-center justify-center bg-oktober-dark z-50">
+            <div class="mb-6">
+                <i class="fas fa-beer text-oktober-primary text-5xl animate-bounce"></i>
+            </div>
+            <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-oktober-primary mb-4"></div>
+            <p class="text-oktober-light text-lg font-medium">Carregando OktoberMap...</p>
+            <p class="text-oktober-primary/60 text-sm mt-1">Prost! 🍺</p>
+        </div>
+
+        <!-- Main Content -->
+        <div id="main-content" class="h-full hidden">
+            <!-- Map Container -->
+            <div id="map-container" class="screen relative h-full pt-24 pb-24 flex items-center justify-center overflow-hidden">
+                <!-- Top Navigation -->
+                <nav class="absolute top-0 left-0 right-0 z-30 p-4">
+                    <div class="glass-effect rounded-2xl p-3 shadow-card flex items-center justify-between border border-oktober-primary/20">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-gradient-to-br from-oktober-primary to-oktober-accent p-2.5 rounded-xl shadow-md">
+                                <i class="fas fa-beer text-white text-lg"></i>
+                            </div>
+                            <div>
+                                <h1 class="font-bold text-oktober-dark text-lg tracking-tight">OktoberMap</h1>
+                                <p class="text-oktober-brown text-xs font-medium">Oktoberfest 2025</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-1">
+                            <button id="map-search-btn" class="p-2.5 hover:bg-oktober-primary/10 rounded-xl transition-colors">
+                                <i class="fas fa-search text-oktober-dark"></i>
+                            </button>
+                            <button id="dark-mode-btn" class="p-2.5 hover:bg-oktober-primary/10 rounded-xl transition-colors" title="Alternar tema">
+                                <i class="fas fa-moon text-oktober-dark dark-icon"></i>
+                                <i class="fas fa-sun text-oktober-primary light-icon hidden"></i>
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Search Overlay -->
+                <div id="map-search-overlay" class="absolute inset-0 z-40 hidden">
+                    <div class="absolute inset-0 bg-black bg-opacity-30" onclick="UIController.closeMapSearch()"></div>
+                    <div class="absolute top-4 left-4 right-4">
+                        <div class="glass-effect rounded-2xl shadow-float p-3">
+                            <div class="flex items-center space-x-3 mb-3">
+                                <i class="fas fa-search text-gray-400"></i>
+                                <input id="map-search-input" type="text" placeholder="Buscar no mapa..." 
+                                       class="w-full bg-transparent outline-none placeholder-gray-400 text-gray-800"
+                                       autocomplete="off">
+                                <button onclick="UIController.closeMapSearch()" class="p-1 hover:bg-gray-100 rounded-full">
+                                    <i class="fas fa-times text-gray-500"></i>
+                                </button>
+                            </div>
+                            <div id="map-search-results" class="max-h-64 overflow-y-auto">
+                                <!-- Resultados aparecem aqui -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Bar - Compacto -->
+                <div id="filter-bar" class="absolute top-[92px] left-1/2 -translate-x-1/2 z-20">
+                    <div class="glass-effect rounded-full px-2 py-1.5 shadow-card flex items-center gap-1.5 border border-oktober-primary/20">
+                        <button data-filter="all" class="filter-btn active px-4 py-1.5 bg-gradient-to-r from-oktober-primary to-oktober-accent text-white rounded-full text-xs font-semibold whitespace-nowrap shadow-sm">
+                            Todos
+                        </button>
+                        <button data-filter="gate" class="filter-btn w-8 h-8 bg-white hover:bg-red-50 text-gray-700 rounded-full flex items-center justify-center border border-gray-100" title="Portões">
+                            <i class="fas fa-door-open text-xs text-red-500"></i>
+                        </button>
+                        <button data-filter="stage" class="filter-btn w-8 h-8 bg-white hover:bg-amber-50 text-gray-700 rounded-full flex items-center justify-center border border-gray-100" title="Espaços">
+                            <i class="fas fa-music text-xs text-oktober-primary"></i>
+                        </button>
+                        <button data-filter="food" class="filter-btn w-8 h-8 bg-white hover:bg-green-50 text-gray-700 rounded-full flex items-center justify-center border border-gray-100" title="Alimentação">
+                            <i class="fas fa-utensils text-xs text-green-600"></i>
+                        </button>
+                        <button data-filter="service" class="filter-btn w-8 h-8 bg-white hover:bg-orange-50 text-gray-700 rounded-full flex items-center justify-center border border-gray-100" title="Serviços">
+                            <i class="fas fa-shield-alt text-xs text-orange-500"></i>
+                        </button>
+                        <button data-filter="shop" class="filter-btn w-8 h-8 bg-white hover:bg-purple-50 text-gray-700 rounded-full flex items-center justify-center border border-gray-100" title="Oktober Karte">
+                            <i class="fas fa-credit-card text-xs text-purple-500"></i>
+                        </button>
+                        <button data-filter="wc" class="filter-btn w-8 h-8 bg-white hover:bg-blue-50 text-gray-700 rounded-full flex items-center justify-center border border-gray-100" title="Bem-estar">
+                            <i class="fas fa-restroom text-xs text-blue-500"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="map-viewport" class="w-full h-full overflow-hidden relative touch-none flex items-center justify-center bg-oktober-light dark:bg-slate-800">
+                    <div id="oktober-map" class="relative cursor-grab active:cursor-grabbing transition-transform duration-100 bg-oktober-light dark:bg-slate-800" style="width: 100%; max-height: 100%; aspect-ratio: 950/471; background-image: url('mapa-oktoberfest2.png'); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; transform-origin: center center;">
+                        <!-- Pins will be dynamically added here -->
+                    </div>
+                </div>
+                
+                <!-- Zoom Controls -->
+                <div class="absolute bottom-36 right-4 flex flex-col space-y-2 z-20">
+                    <button id="zoom-in-btn" class="bg-white p-3 rounded-xl shadow-float hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-plus text-gray-700"></i>
+                    </button>
+                    <button id="zoom-out-btn" class="bg-white p-3 rounded-xl shadow-float hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-minus text-gray-700"></i>
+                    </button>
+                    <!-- <button id="debug-mode-btn" class="bg-white p-3 rounded-xl shadow-float hover:bg-gray-100 transition-colors" title="Modo Debug - Mapear Waypoints">
+                        <i class="fas fa-bug text-gray-700"></i>
+                    </button> -->
+                    <!-- <button id="zoom-reset-btn" class="bg-white p-3 rounded-xl shadow-float hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-compress-arrows-alt text-gray-700"></i>
+                    </button> -->
+                </div>
+                
+                <!-- Current Location Button -->
+                <!-- <button id="locate-btn" class="absolute bottom-32 right-4 bg-white p-4 rounded-2xl shadow-float">
+                    <i class="fas fa-location-dot text-oktober-primary text-xl"></i>
+                </button> -->
+            </div>
+
+            <!-- Schedule Container -->
+            <div id="schedule-container" class="screen hidden h-full pt-4 pb-24 bg-gradient-to-b from-oktober-light to-white">
+                <div class="h-full overflow-y-auto px-4">
+                    <!-- Date Selector -->
+                    <div class="glass-effect rounded-2xl p-4 mb-4 shadow-card border border-oktober-primary/10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-gradient-to-br from-oktober-primary to-oktober-accent rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-calendar-alt text-white"></i>
+                                </div>
+                                <h2 class="font-bold text-oktober-dark text-lg">Programação</h2>
+                            </div>
+                        </div>
+                        <div id="date-filters" class="flex space-x-2 overflow-x-auto pb-2">
+                        </div>
+                    </div>
+
+                    <!-- Stage Filter -->
+                    <div class="mb-4">
+                        <select id="stage-filter" class="w-full glass-effect p-3 rounded-xl shadow-card border border-oktober-primary/10 focus:ring-2 focus:ring-oktober-primary focus:border-transparent text-oktober-dark font-medium">
+                            <option value="all">Todos os Palcos</option>
+                        </select>
+                    </div>
+
+                    <!-- Events List -->
+                    <div id="events-list" class="space-y-3">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exhibitors Container -->
+            <div id="exhibitors-container" class="screen hidden h-full pt-4 pb-24 bg-gradient-to-b from-oktober-light to-white">
+                <div class="h-full overflow-y-auto px-4">
+                    <!-- Search Bar -->
+                    <div class="glass-effect rounded-xl p-3 mb-4 shadow-card border border-oktober-primary/10">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-search text-oktober-primary"></i>
+                            <input id="search-exhibitors" type="text" placeholder="Buscar expositores..." 
+                                   class="w-full bg-transparent outline-none placeholder-oktober-brown/50 text-oktober-dark">
+                        </div>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="flex space-x-2 mb-4 overflow-x-auto pb-2">
+                        <button class="cat-btn active px-4 py-2 bg-gradient-to-r from-oktober-primary to-oktober-accent text-white rounded-xl font-semibold whitespace-nowrap shadow-sm" data-category="all">
+                            Todos
+                        </button>
+                        <button class="cat-btn px-4 py-2 bg-white text-oktober-brown rounded-xl font-medium whitespace-nowrap border border-oktober-primary/10 hover:border-oktober-primary/30" data-category="cervejaria">
+                            <i class="fas fa-beer mr-1 text-amber-500"></i>Cervejarias
+                        </button>
+                        <button class="cat-btn px-4 py-2 bg-white text-oktober-brown rounded-xl font-medium whitespace-nowrap border border-oktober-primary/10 hover:border-oktober-primary/30" data-category="gastronomia">
+                            <i class="fas fa-utensils mr-1 text-green-500"></i>Gastronomia
+                        </button>
+                        <button class="cat-btn px-4 py-2 bg-white text-oktober-brown rounded-xl font-medium whitespace-nowrap border border-oktober-primary/10 hover:border-oktober-primary/30" data-category="artesanato">
+                            <i class="fas fa-paint-brush mr-1 text-purple-500"></i>Artesanato
+                        </button>
+                        <button class="cat-btn px-4 py-2 bg-white text-oktober-brown rounded-xl font-medium whitespace-nowrap border border-oktober-primary/10 hover:border-oktober-primary/30" data-category="vestuario">
+                            <i class="fas fa-tshirt mr-1 text-pink-500"></i>Vestuário
+                        </button>
+                    </div>
+
+                    <!-- Exhibitors Grid -->
+                    <div id="exhibitors-grid" class="grid grid-cols-2 gap-3">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Favorites Container -->
+            <div id="favorites-container" class="screen hidden h-full pt-4 pb-24 bg-gradient-to-b from-oktober-light to-white">
+                <div class="h-full overflow-y-auto px-4">
+                    <!-- Header -->
+                    <div class="glass-effect rounded-2xl p-4 mb-4 shadow-card border border-oktober-primary/10">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-red-400 to-red-500 rounded-xl flex items-center justify-center shadow-md">
+                                <i class="fas fa-heart text-white text-lg"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-bold text-oktober-dark text-lg">Meus Favoritos</h2>
+                                <p id="favorites-count" class="text-oktober-brown text-sm">0 itens salvos</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Favorites List -->
+                    <div id="favorites-list" class="space-y-3">
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="favorites-empty" class="text-center py-16">
+                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-heart text-4xl text-gray-300"></i>
+                        </div>
+                        <h3 class="text-oktober-dark font-semibold mb-2">Nenhum favorito ainda</h3>
+                        <p class="text-oktober-brown text-sm max-w-xs mx-auto">Toque no <i class="far fa-heart text-red-400"></i> para salvar seus locais e eventos preferidos</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <nav class="absolute bottom-0 left-0 right-0 z-30 p-4 bg-gradient-to-t from-white via-white to-transparent">
+                <div class="glass-effect rounded-2xl p-2 shadow-float border border-oktober-primary/20">
+                    <div class="flex justify-around">
+                        <button data-screen="map" class="nav-btn active flex flex-col items-center py-2 px-4 rounded-xl text-oktober-primary bg-oktober-primary/10">
+                            <i class="fas fa-map text-lg mb-0.5"></i>
+                            <span class="text-xs font-semibold">Mapa</span>
+                        </button>
+                        <button data-screen="schedule" class="nav-btn flex flex-col items-center py-2 px-4 rounded-xl text-oktober-brown hover:bg-oktober-primary/5 transition-colors">
+                            <i class="fas fa-calendar-alt text-lg mb-0.5"></i>
+                            <span class="text-xs font-medium">Programação</span>
+                        </button>
+                        <button data-screen="exhibitors" class="nav-btn flex flex-col items-center py-2 px-4 rounded-xl text-oktober-brown hover:bg-oktober-primary/5 transition-colors">
+                            <i class="fas fa-store text-lg mb-0.5"></i>
+                            <span class="text-xs font-medium">Expositores</span>
+                        </button>
+                        <button data-screen="favorites" class="nav-btn flex flex-col items-center py-2 px-4 rounded-xl text-oktober-brown hover:bg-oktober-primary/5 transition-colors">
+                            <i class="fas fa-heart text-lg mb-0.5"></i>
+                            <span class="text-xs font-medium">Favoritos</span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Location Detail Modal -->
+        <div id="location-modal" class="fixed inset-0 z-50 hidden">
+            <div class="absolute inset-0 bg-oktober-dark/60 backdrop-blur-sm" onclick="hideModal()"></div>
+            <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-3xl p-6 slide-up max-h-[80vh] overflow-y-auto">
+                <div class="w-12 h-1 bg-gray-300 rounded-full mx-auto mb-4"></div>
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-2">
+                            <span id="modal-category" class="px-3 py-1 rounded-full text-white text-xs font-semibold"></span>
+                            <span id="modal-distance" class="text-oktober-brown text-sm">• 150m</span>
+                        </div>
+                        <h3 id="modal-title" class="text-xl font-bold text-oktober-dark mb-1"></h3>
+                        <p id="modal-subtitle" class="text-oktober-brown"></p>
+                    </div>
+                    <button onclick="hideModal()" class="p-2 hover:bg-gray-100 rounded-full">
+                        <i class="fas fa-times text-oktober-brown"></i>
+                    </button>
+                </div>
+
+                <div class="space-y-3 mb-6">
+                    <div class="flex items-center space-x-3 text-oktober-brown bg-oktober-light/50 p-3 rounded-xl">
+                        <i class="fas fa-clock text-oktober-primary"></i>
+                        <span id="modal-hours">Aberto agora • Fecha às 22:00</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-oktober-brown bg-oktober-light/50 p-3 rounded-xl">
+                        <i class="fas fa-map-marker-alt text-oktober-primary"></i>
+                        <span id="modal-address">Setor 3 • Rua da Cerveja</span>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="font-bold text-oktober-dark">Descrição</h4>
+                    <p id="modal-description" class="text-oktober-brown leading-relaxed"></p>
+                    
+                    <div class="flex space-x-3 pt-4">
+                        <button id="navigate-btn" class="flex-1 bg-gradient-to-r from-oktober-primary to-oktober-accent text-white py-3.5 rounded-xl font-semibold flex items-center justify-center space-x-2 shadow-md hover:shadow-lg transition-shadow">
+                            <i class="fas fa-directions"></i>
+                            <span>Como Chegar</span>
+                        </button>
+                        <button class="favorite-btn w-14 bg-gray-100 text-oktober-brown rounded-xl flex items-center justify-center hover:bg-red-50 transition-colors">
+                            <i class="far fa-heart text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script type="module">
+        import { mountOktoberMap } from './oktobermap.js';
+        // Mount into the #app element when loaded standalone
+        mountOktoberMap(document.getElementById('app'));
+    </script>
+</body>
+</html>
